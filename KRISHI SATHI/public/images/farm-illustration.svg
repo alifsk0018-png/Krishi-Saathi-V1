@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" role="img" aria-labelledby="farmIllTitle">
+  <title id="farmIllTitle">Irrigated crop rows, grain sacks, and rural market shed</title>
+  <rect width="480" height="280" rx="8" fill="#EFE9D8"/>
+  <rect y="168" width="480" height="112" rx="0" fill="#D5E3CC"/>
+  <!-- Sun -->
+  <circle cx="398" cy="64" r="26" fill="#E39B32" opacity="0.88"/>
+  <!-- Distant tree line -->
+  <path d="M0 168 Q65 142 135 168 T280 168 T480 168 L480 180 L0 180 Z" fill="#4A7A58"/>
+  <!-- Procurement / Mandi shed -->
+  <rect x="292" y="122" width="128" height="54" fill="#FFFDF8" stroke="#1F4D3A" stroke-width="2.5"/>
+  <polygon points="282,122 356,92 430,122" fill="#1F4D3A"/>
+  <rect x="312" y="140" width="26" height="36" fill="#DCE6D7" stroke="#1F4D3A" stroke-width="2"/>
+  <rect x="354" y="140" width="48" height="22" fill="#F6F3EB" stroke="#1F4D3A" stroke-width="2"/>
+  <!-- Grain sacks -->
+  <rect x="256" y="156" width="26" height="20" rx="5" fill="#C99A5B" stroke="#6E4E24" stroke-width="2"/>
+  <rect x="262" y="140" width="24" height="18" rx="5" fill="#D6AA6C" stroke="#6E4E24" stroke-width="2"/>
+  <!-- Cultivated rows -->
+  <path d="M24 276 L130 176" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M96 276 L178 176" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M168 276 L226 176" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M240 276 L276 176" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+  <!-- Crop stalks in foreground -->
+  <g stroke="#1F4D3A" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M68 242v-28 M68 228c-8-1-12-6-12-13 7 0 11 4 12 13Z M68 223c1-8 6-12 13-12 0 7-5 11-13 12Z"/>
+    <path d="M138 242v-28 M138 228c-8-1-12-6-12-13 7 0 11 4 12 13Z M138 223c1-8 6-12 13-12 0 7-5 11-13 12Z"/>
+    <path d="M208 242v-28 M208 228c-8-1-12-6-12-13 7 0 11 4 12 13Z M208 223c1-8 6-12 13-12 0 7-5 11-13 12Z"/>
+  </g>
+</svg>

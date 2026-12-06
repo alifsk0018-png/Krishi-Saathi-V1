@@ -1,0 +1,16 @@
+{
+  "name": "krishi-saathi",
+  "version": "1.0.0",
+  "description": "Krishi Saathi — Practical farm weather, mandi rates, crop care, farm ledger, and procurement booking web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "lint": "node tests/lint-check.js",
+    "test": "node tests/lint-check.js && node --test tests/unit.test.js && node tests/full-audit.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "private": true
+}

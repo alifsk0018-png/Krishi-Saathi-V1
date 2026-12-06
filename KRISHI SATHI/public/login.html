@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer Log In — Krishi Saathi</title>
+  <meta name="description" content="Log in to Krishi Saathi with your mobile number and PIN to check MSP and mandi rates, book crop procurement slots, get weather advice, and keep your farm records safe.">
+  <meta name="theme-color" content="#1F4D3A">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css?v=3.0">
+</head>
+<body class="login-body">
+  <a class="skip-link" href="#login-card">Skip to log in form</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-contact">
+        <span><span data-i18n="helplineLabel">Kisan Call Centre (Toll-Free):</span> <a href="tel:18001801551">1800-180-1551</a></span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span><span data-i18n="emailLabel">Email:</span> <a href="mailto:help@krishisaathi.org">help@krishisaathi.org</a></span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span class="security-chip">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span id="login-security-label" data-i18n="securityChip">Encrypted secure login</span>
+        </span>
+      </p>
+      <div class="lang-switcher">
+        <label for="login-lang-select" data-i18n="languageLabel">Language:</label>
+        <select id="login-lang-select" name="language">
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="as">অসমীয়া (Assamese)</option>
+          <option value="od">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/">
+        <svg class="logo-icon" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="12" fill="#1F4D3A"/>
+          <path d="M32 50V26" stroke="#F7F4EC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 34c-11 0.5-17.5-4.5-18.5-15 10.5-0.8 17.5 3.5 18.5 15Z" fill="#A8D5A2" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M32 28c0.8-10.5 7.5-16 18-15.5 0 10.5-6.5 16-18 15.5Z" fill="#E39B32" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M21 50h22" stroke="#E39B32" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">
+          <strong>Krishi Saathi</strong>
+          <small>Farm, Mandi &amp; Procurement Companion</small>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="login-main container">
+    <div class="login-stage">
+      <!-- Interactive 3D farm scene -->
+      <section class="login-scene" aria-labelledby="login-welcome-heading">
+        <div class="login-scene-copy">
+          <p class="eyebrow" data-i18n="sceneEyebrow">Welcome to Krishi Saathi</p>
+          <h1 id="login-welcome-heading" data-i18n="welcomeTitle">Your farm, mandi and procurement details in one secure place</h1>
+          <p data-i18n="welcomeSub">Log in with your mobile number and PIN to check MSP rates, book procurement slots, and keep your Farm Hisab safe.</p>
+        </div>
+
+        <canvas
+          id="login-3d-canvas"
+          class="login-canvas"
+          width="800"
+          height="500"
+          role="img"
+          aria-label="Interactive 3D farm with terraced paddy, wheat and mustard fields, a water channel, trees and a farmhouse. Drag to turn it."
+        ></canvas>
+        <p class="login-scene-hint" aria-hidden="true" data-i18n="sceneHint">Drag or move your pointer to turn the 3D farm</p>
+
+        <ul class="login-feature-list">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <span data-i18n="featureMandi">MSP &amp; mandi reference rates</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span data-i18n="featureSlots">Procurement slot booking</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+            <span data-i18n="featureVoice">Voice help in 6 languages</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span data-i18n="featureSecure">Encrypted farm records</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3D login card -->
+      <div class="login-card-wrap">
+        <section class="login-card" id="login-card" aria-labelledby="auth-card-title" tabindex="-1">
+          <div class="login-card-head">
+            <svg class="logo-icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="12" fill="#1F4D3A"/>
+              <path d="M32 50V26" stroke="#F7F4EC" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 34c-11 0.5-17.5-4.5-18.5-15 10.5-0.8 17.5 3.5 18.5 15Z" fill="#A8D5A2" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M32 28c0.8-10.5 7.5-16 18-15.5 0 10.5-6.5 16-18 15.5Z" fill="#E39B32" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M21 50h22" stroke="#E39B32" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h2 id="auth-card-title">Farmer log in</h2>
+          </div>
+
+          <div class="auth-switch" role="group" aria-label="Log in or create an account">
+            <button type="button" id="mode-login-btn" aria-pressed="true" aria-controls="login-form" data-i18n="tabLogin">Log in</button>
+            <button type="button" id="mode-register-btn" aria-pressed="false" aria-controls="register-form" data-i18n="tabRegister">New farmer</button>
+          </div>
+
+          <!-- Log in -->
+          <form id="login-form" class="stacked-form" action="/api/auth/login" method="POST" aria-labelledby="auth-card-title" novalidate>
+            <div class="form-field">
+              <label for="login-mobile" data-i18n="mobileLabel">10-digit mobile number</label>
+              <span id="login-mobile-hint" class="field-hint" data-i18n="mobileHint">Indian mobile number without +91</span>
+              <input
+                type="tel"
+                id="login-mobile"
+                name="mobile"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="username"
+                enterkeyhint="next"
+                aria-describedby="login-mobile-hint"
+                data-error="login-mobile-error"
+              >
+              <p id="login-mobile-error" class="field-error" hidden data-i18n="errMobile">Enter a valid 10-digit mobile number starting with 6–9.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="login-pin" data-i18n="pinLabel">PIN</label>
+              <span id="login-pin-hint" class="field-hint" data-i18n="pinHint">4 to 6 digits</span>
+              <div class="pin-input-row">
+                <input
+                  type="password"
+                  id="login-pin"
+                  name="pin"
+                  required
+                  pattern="[0-9]{4,6}"
+                  minlength="4"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="current-password"
+                  enterkeyhint="go"
+                  aria-describedby="login-pin-hint"
+                  data-error="login-pin-error"
+                >
+                <button type="button" class="btn btn-ghost btn-sm pin-toggle" aria-controls="login-pin" aria-pressed="false">Show PIN</button>
+              </div>
+              <p id="login-pin-error" class="field-error" hidden data-i18n="errPin">Enter your 4–6 digit PIN.</p>
+            </div>
+
+            <div id="login-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="loginBtn">Log in</button>
+          </form>
+
+          <!-- Register -->
+          <form id="register-form" class="stacked-form" action="/api/auth/register" method="POST" aria-labelledby="auth-card-title" novalidate hidden>
+            <div class="form-field">
+              <label for="reg-name" data-i18n="nameLabel">Full name</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                enterkeyhint="next"
+                data-error="reg-name-error"
+              >
+              <p id="reg-name-error" class="field-error" hidden data-i18n="errName">Enter your full name (at least 2 letters).</p>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-mobile" data-i18n="mobileLabel">10-digit mobile number</label>
+              <span id="reg-mobile-hint" class="field-hint" data-i18n="mobileHint">Indian mobile number without +91</span>
+              <input
+                type="tel"
+                id="reg-mobile"
+                name="mobile"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="username"
+                enterkeyhint="next"
+                aria-describedby="reg-mobile-hint"
+                data-error="reg-mobile-error"
+              >
+              <p id="reg-mobile-error" class="field-error" hidden data-i18n="errMobile">Enter a valid 10-digit mobile number starting with 6–9.</p>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="reg-pin" data-i18n="createPinLabel">Create a PIN</label>
+                <span id="reg-pin-hint" class="field-hint" data-i18n="createPinHint">4–6 digits. Avoid easy PINs like 1234 or 1111.</span>
+                <div class="pin-input-row">
+                  <input
+                    type="password"
+                    id="reg-pin"
+                    name="pin"
+                    required
+                    pattern="[0-9]{4,6}"
+                    minlength="4"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="new-password"
+                    enterkeyhint="next"
+                    aria-describedby="reg-pin-hint"
+                    data-error="reg-pin-error"
+                    data-validator="pin-strength"
+                  >
+                  <button type="button" class="btn btn-ghost btn-sm pin-toggle" aria-controls="reg-pin" aria-pressed="false">Show PIN</button>
+                </div>
+                <p id="reg-pin-error" class="field-error" hidden data-i18n="errPinNew">Use 4–6 digits and avoid easy PINs like 1234 or 1111.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-pin-confirm" data-i18n="confirmPinLabel">Re-enter PIN</label>
+                <span class="field-hint" aria-hidden="true">&nbsp;</span>
+                <input
+                  type="password"
+                  id="reg-pin-confirm"
+                  name="confirmPin"
+                  required
+                  pattern="[0-9]{4,6}"
+                  minlength="4"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="new-password"
+                  enterkeyhint="next"
+                  data-error="reg-pin-confirm-error"
+                  data-match="reg-pin"
+                >
+                <p id="reg-pin-confirm-error" class="field-error" hidden data-i18n="errConfirm">Both PINs must match.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-lang" data-i18n="prefLangLabel">Preferred language</label>
+              <select id="reg-lang" name="language">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="as">অসমীয়া (Assamese)</option>
+                <option value="od">ଓଡ଼ିଆ (Odia)</option>
+              </select>
+            </div>
+
+            <div id="register-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="registerBtn">Create account</button>
+          </form>
+
+          <p class="login-help">
+            <span data-i18n="forgotPinText">Forgot your PIN? Email us at</span>
+            <a href="mailto:help@krishisaathi.org">help@krishisaathi.org</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Krishi Saathi. All rights reserved.</p>
+      <p class="small-text muted">Your PIN is stored only as a secure hash and is never shared.</p>
+    </div>
+  </footer>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="/js/ks-core.js?v=3.0" defer></script>
+  <script src="/js/login.js?v=3.0" defer></script>
+</body>
+</html>

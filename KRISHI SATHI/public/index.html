@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krishi Saathi — Mandi Rates, Procurement Booking, Weather &amp; Crop Care</title>
+  <meta name="description" content="Krishi Saathi helps Indian farmers check regulated mandi reference prices, book crop procurement slots, view local farm weather advisories, follow crop care checklists, and track farm income and expenses.">
+  <meta name="theme-color" content="#1F4D3A">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/styles.css?v=2.0">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Farmer Helpline, Security Indicator & Language Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-contact">
+        <span>Kisan Call Centre (Toll-Free): <a href="tel:18001801551">1800-180-1551</a></span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span>Email: <a href="mailto:help@krishisaathi.org">help@krishisaathi.org</a></span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span class="security-chip" id="security-status-chip" title="End-to-end ECDH + AES-256-GCM payload &amp; database encryption">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span id="security-chip-label">AES-256 Encrypted</span>
+        </span>
+      </p>
+      <div class="utility-actions">
+        <div class="lang-switcher">
+          <label for="lang-select" data-i18n="languageLabel">Language:</label>
+          <select id="lang-select" name="language" aria-label="Select site language">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="od">ଓଡ଼ିଆ (Odia)</option>
+          </select>
+        </div>
+        <button type="button" id="logout-btn" class="btn-utility-logout" data-i18n="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary 3D Elevated Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" data-nav="home">
+        <svg class="logo-icon" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="12" fill="#1F4D3A"/>
+          <path d="M32 50V26" stroke="#F7F4EC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 34c-11 0.5-17.5-4.5-18.5-15 10.5-0.8 17.5 3.5 18.5 15Z" fill="#A8D5A2" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M32 28c0.8-10.5 7.5-16 18-15.5 0 10.5-6.5 16-18 15.5Z" fill="#E39B32" stroke="#F7F4EC" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M21 50h22" stroke="#E39B32" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">
+          <strong data-i18n="brandName">Krishi Saathi</strong>
+          <small data-i18n="brandTagline">Farm, Mandi &amp; Procurement Companion</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+          <span data-i18n="menuBtn">Menu</span>
+        </button>
+
+        <ul id="primary-menu" class="nav-list">
+          <li><a href="/" data-nav="home" aria-current="page" data-i18n="navHome">Home</a></li>
+          <li><a href="/procurement" data-nav="procurement" data-i18n="navProcurement">Procurement</a></li>
+          <li><a href="/markets" data-nav="markets" data-i18n="navMarkets">Mandi Rates</a></li>
+          <li><a href="/weather" data-nav="weather" data-i18n="navWeather">Weather</a></li>
+          <li><a href="/crop-care" data-nav="crop-care" data-i18n="navCropCare">Crop Care</a></li>
+          <li><a href="/hisab" data-nav="hisab" data-i18n="navHisab">Farm Hisab</a></li>
+          <li><a href="/saathi" data-nav="saathi" data-i18n="navSaathi">Ask Saathi</a></li>
+          <li><a href="/profile" data-nav="profile" data-i18n="navProfile">My Farm</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <!-- ==================== OPENING 3D HOME VIEW ==================== -->
+    <section id="view-home" class="app-view container" aria-labelledby="home-heading">
+      <div class="hero-3d-shell">
+        <div class="hero-copy">
+          <div class="hero-badges-row">
+            <span class="eyebrow-badge" id="home-location-line">Nadia, West Bengal</span>
+            <span class="eyebrow-badge eyebrow-accent">Interactive 3D Farm Hub</span>
+          </div>
+          <h1 id="home-heading">Namaste — plan your harvest, mandi visit, and field work in one place</h1>
+          <p class="lead" data-i18n="homeIntro">
+            Check crop-wise MSP and regulated mandi reference prices, reserve a procurement visit slot, inspect local farm weather before irrigating, and speak with Saathi in your own language.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/procurement" data-nav="procurement" data-i18n="ctaBookSlot">Book Procurement Slot</a>
+            <a class="btn btn-accent" href="/saathi" data-nav="saathi" data-i18n="ctaVoiceSaathi">Speak with Saathi AI</a>
+            <a class="btn btn-secondary" href="/markets" data-nav="markets" data-i18n="ctaCheckMandi">Compare Mandi Rates</a>
+          </div>
+        </div>
+
+        <div class="hero-3d-diorama" aria-label="Interactive 3D farm field and harvest scene">
+          <canvas
+            id="farm-3d-canvas"
+            class="farm-3d-canvas"
+            width="540"
+            height="340"
+            role="img"
+            aria-label="Interactive 3D sunlit farm rows, swaying crops, harvest sacks, and rural market shed. Move pointer or touch to tilt perspective."
+          ></canvas>
+          <div class="diorama-hud">
+            <div class="hud-chip">
+              <small>Active Crop MSP / Ref</small>
+              <strong id="hud-crop-rate">₹2,369 / qtl</strong>
+            </div>
+            <div class="hud-chip">
+              <small>Field Weather</small>
+              <strong id="hud-weather-now">Checking…</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Primary Crop Selector -->
+      <section class="panel panel-3d crop-selector-panel" aria-labelledby="crop-picker-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="crop-picker-heading" data-i18n="chooseCropHeading">Your Primary Crop</h2>
+            <p class="muted" data-i18n="chooseCropSub">Selecting a crop updates MSP estimates, mandi comparisons, Saathi’s agronomy context, and field checklists across every page.</p>
+          </div>
+          <span class="status-pill" id="active-crop-badge">Selected: Paddy (Rice)</span>
+        </div>
+        <div id="home-crop-grid" class="crop-grid" role="group" aria-label="Choose primary crop"></div>
+      </section>
+
+      <!-- 3D Spatial Farm Summary Cards -->
+      <section class="summary-section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" data-i18n="todaySummaryHeading">Today on Your Farm</h2>
+        <div class="cards-grid">
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h3 data-i18n="cardProcurementTitle">Procurement Slot</h3>
+            </div>
+            <p class="card-metric" id="home-booking-metric">No slot booked</p>
+            <p class="muted" id="home-booking-detail">Reserve a date and time slot before bringing produce to a Krishak Bazar yard.</p>
+            <a class="card-link" href="/procurement" data-nav="procurement" data-i18n="cardProcurementLink">Manage procurement slot &rarr;</a>
+          </article>
+
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              </span>
+              <h3 data-i18n="cardMandiTitle">MSP &amp; Mandi Benchmark</h3>
+            </div>
+            <p class="card-metric" id="home-price-metric">₹2,369 / quintal</p>
+            <p class="muted" id="home-price-detail">Notified MSP for Paddy (Rice). Compare nearby regulated yards before dispatch.</p>
+            <a class="card-link" href="/markets" data-nav="markets" data-i18n="cardMandiLink">View West Bengal mandis &rarr;</a>
+          </article>
+
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M9 16h8a3 3 0 0 0 .4-6 4.5 4.5 0 0 0-8.4 1.2A3 3 0 0 0 9 16Z"/></svg>
+              </span>
+              <h3 data-i18n="cardWeatherTitle">Local Farm Weather</h3>
+            </div>
+            <p class="card-metric" id="home-weather-metric">Loading forecast…</p>
+            <p class="muted" id="home-weather-detail">Checking rain probability and wind conditions for irrigation planning.</p>
+            <a class="card-link" href="/weather" data-nav="weather" data-i18n="cardWeatherLink">See 5-day farm forecast &rarr;</a>
+          </article>
+
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c-4 0-6.5-2-7-6 4 0 6.5 2 7 6Z"/><path d="M12 11c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2.5 5.5-6.5 5.5Z"/></svg>
+              </span>
+              <h3 data-i18n="cardCareTitle">Crop Care &amp; Leaf Check</h3>
+            </div>
+            <p class="card-metric" id="home-care-metric">0 / 5 tasks done</p>
+            <p class="muted" id="home-care-detail">Follow stage-wise field tasks or check leaf symptoms before spraying.</p>
+            <a class="card-link" href="/crop-care" data-nav="crop-care" data-i18n="cardCareLink">Open crop checklist &amp; leaf check &rarr;</a>
+          </article>
+
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              </span>
+              <h3 data-i18n="cardHisabTitle">Farm Hisab (Ledger)</h3>
+            </div>
+            <p class="card-metric" id="home-hisab-metric">₹0 net balance</p>
+            <p class="muted" id="home-hisab-detail">Record seed, fertiliser, labour costs, and harvest sales in an encrypted ledger.</p>
+            <a class="card-link" href="/hisab" data-nav="hisab" data-i18n="cardHisabLink">Update income &amp; expenses &rarr;</a>
+          </article>
+
+          <article class="card card-3d">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+              </span>
+              <h3 data-i18n="cardSaathiTitle">Multilingual Voice Saathi</h3>
+            </div>
+            <p class="card-metric" data-i18n="cardSaathiMetric">Voice + 6 Languages</p>
+            <p class="muted">Speak or type your farming question and hear natural voice answers, or call <a href="tel:18001801551">1800-180-1551</a>.</p>
+            <a class="card-link" href="/saathi" data-nav="saathi" data-i18n="cardSaathiLink">Open Voice Saathi &rarr;</a>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PROCUREMENT 3D VIEW ==================== -->
+    <section id="view-procurement" class="app-view container" aria-labelledby="proc-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">3D Procurement Planner</p>
+          <h1 id="proc-heading" data-i18n="procHeading">Crop Procurement &amp; Slot Booking</h1>
+          <p class="muted">Check notified MSP value, find regulated Krishak Bazar centres, and save your encrypted procurement visit token.</p>
+        </div>
+        <img
+          class="banner-thumb"
+          src="/images/farm-illustration.svg"
+          width="240"
+          height="140"
+          loading="lazy"
+          decoding="async"
+          alt="Procurement market shed and grain sacks"
+        >
+      </div>
+
+      <div class="notice-banner" role="note">
+        <strong>Important note on state registration:</strong>
+        Bookings created here are stored in Krishi Saathi’s encrypted register to help plan yard visits. Carry your official farmer registration card, Aadhaar-linked bank passbook copy, and clean dry produce meeting Fair Average Quality (FAQ) norms when visiting a government centre.
+      </div>
+
+      <div class="two-col-grid">
+        <!-- MSP Value Estimator -->
+        <section class="panel panel-3d" aria-labelledby="msp-calc-heading">
+          <h2 id="msp-calc-heading">MSP &amp; Harvest Value Estimator</h2>
+          <p class="muted">Estimate gross value before arranging transport.</p>
+
+          <form id="msp-form" class="stacked-form" action="/api/markets" method="GET" aria-labelledby="msp-calc-heading" novalidate>
+            <div class="form-field">
+              <label for="msp-crop">Crop <span class="req" aria-hidden="true">*</span></label>
+              <select id="msp-crop" name="crop" required data-error="msp-crop-error"></select>
+              <p id="msp-crop-error" class="field-error" hidden>Please select a crop.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="msp-qty">Expected quantity (in quintals) <span class="req" aria-hidden="true">*</span></label>
+              <span id="msp-qty-hint" class="field-hint">1 quintal = 100 kg (enter between 0.5 and 500)</span>
+              <input
+                type="number"
+                id="msp-qty"
+                name="quantity"
+                min="0.5"
+                max="500"
+                step="0.5"
+                value="10"
+                required
+                inputmode="decimal"
+                aria-describedby="msp-qty-hint"
+                data-error="msp-qty-error"
+              >
+              <p id="msp-qty-error" class="field-error" hidden>Please enter a quantity between 0.5 and 500 quintals.</p>
+            </div>
+
+            <div class="result-box" id="msp-result-box" aria-live="polite">
+              <p class="result-rate" id="msp-rate-line">Notified MSP: ₹2,369 / quintal</p>
+              <p class="result-total" id="msp-total-line">Estimated gross value: ₹23,690</p>
+              <p class="muted small-text" id="msp-quality-line">Quality norm: 17% max moisture</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-secondary">Calculate Estimate</button>
+              <button type="button" class="btn btn-ghost" id="msp-copy-to-booking">Use in Slot Booking</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Slot Booking Form -->
+        <section class="panel panel-3d" id="booking-panel" aria-labelledby="booking-form-heading">
+          <h2 id="booking-form-heading">Book a Procurement Visit Slot</h2>
+          <p class="muted">Choose a centre, date, and preferred time window.</p>
+
+          <form id="booking-form" class="stacked-form" action="/api/bookings" method="POST" aria-labelledby="booking-form-heading" novalidate>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="book-name">Farmer full name <span class="req" aria-hidden="true">*</span></label>
+                <span id="book-name-hint" class="field-hint">As printed on farmer ID / passbook</span>
+                <input
+                  type="text"
+                  id="book-name"
+                  name="farmerName"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  aria-describedby="book-name-hint"
+                  data-error="book-name-error"
+                >
+                <p id="book-name-error" class="field-error" hidden>Please enter the farmer’s full name.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="book-mobile">10-digit mobile number <span class="req" aria-hidden="true">*</span></label>
+                <span id="book-mobile-hint" class="field-hint">Indian mobile number without +91</span>
+                <input
+                  type="tel"
+                  id="book-mobile"
+                  name="mobile"
+                  required
+                  pattern="[6-9][0-9]{9}"
+                  maxlength="10"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  enterkeyhint="next"
+                  aria-describedby="book-mobile-hint"
+                  data-error="book-mobile-error"
+                >
+                <p id="book-mobile-error" class="field-error" hidden>Enter a valid 10-digit mobile number starting with 6–9.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="book-centre">Procurement centre <span class="req" aria-hidden="true">*</span></label>
+              <select id="book-centre" name="centreId" required data-error="book-centre-error"></select>
+              <p id="book-centre-error" class="field-error" hidden>Please select a procurement centre.</p>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="book-crop">Crop <span class="req" aria-hidden="true">*</span></label>
+                <select id="book-crop" name="crop" required data-error="book-crop-error"></select>
+                <p id="book-crop-error" class="field-error" hidden>Please select the crop you are bringing.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="book-qty">Quantity (quintals) <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="book-qty"
+                  name="quantityQuintals"
+                  min="0.5"
+                  max="500"
+                  step="0.5"
+                  value="10"
+                  required
+                  inputmode="decimal"
+                  data-error="book-qty-error"
+                >
+                <p id="book-qty-error" class="field-error" hidden>Enter a quantity between 0.5 and 500 quintals.</p>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="book-date">Visit date <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="date"
+                  id="book-date"
+                  name="visitDate"
+                  required
+                  data-error="book-date-error"
+                >
+                <p id="book-date-error" class="field-error" hidden>Please choose today or an upcoming date.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="book-slot">Preferred time slot <span class="req" aria-hidden="true">*</span></label>
+                <select id="book-slot" name="slotTime" required data-error="book-slot-error"></select>
+                <p id="book-slot-error" class="field-error" hidden>Please select an available time slot.</p>
+              </div>
+            </div>
+
+            <div id="booking-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="btn btn-primary" id="book-submit-btn">Confirm Procurement Slot</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Procurement Queue & Payment Journey -->
+      <section class="panel panel-3d" aria-labelledby="journey-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="journey-heading">Procurement Token &amp; Payment Journey</h2>
+            <p class="muted" id="journey-subtitle">Track your digital token, estimated queue wait, quality check, and payment status before travelling.</p>
+          </div>
+          <span class="status-pill" id="journey-status-pill">Ready to book</span>
+        </div>
+        <div id="procurement-journey"></div>
+      </section>
+
+      <!-- Saved Bookings -->
+      <section class="panel panel-3d" aria-labelledby="saved-bookings-heading">
+        <h2 id="saved-bookings-heading">Your Saved Bookings</h2>
+        <div id="bookings-list" class="records-list"></div>
+      </section>
+
+      <!-- Procurement Centres Directory -->
+      <section class="panel panel-3d" aria-labelledby="centres-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="centres-heading">Regulated Krishak Bazar Procurement Centres</h2>
+            <p class="muted" id="centres-location-status">Showing West Bengal procurement yards. Use GPS or choose a district to sort by distance.</p>
+          </div>
+          <div class="inline-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="proc-gps-btn">Sort by My GPS Location</button>
+          </div>
+        </div>
+        <div id="centres-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- Schedule & Pre-Visit Checklist -->
+      <div class="two-col-grid">
+        <section class="panel panel-3d" aria-labelledby="schedule-heading">
+          <h2 id="schedule-heading">Upcoming Yard Schedule</h2>
+          <p class="muted">Procurement yards operate Monday to Saturday (closed on Sundays).</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Hours</th>
+                  <th scope="col">Accepted Crops</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="proc-schedule-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel panel-3d" aria-labelledby="previsit-heading">
+          <h2 id="previsit-heading">Before You Bring Your Crop</h2>
+          <ul class="check-guide-list">
+            <li><strong>Grain moisture &amp; cleaning:</strong> Dry paddy below 17% moisture and wheat/lentil below 12%. Winnow out chaff, stones, and immature grains.</li>
+            <li><strong>Farmer documents:</strong> Carry your state farmer registration / Krishak Bandhu ID, voter/identity card, and bank passbook copy for direct transfer verification.</li>
+            <li><strong>Weighment receipt:</strong> Collect the signed weighment and acceptance slip at the counter before leaving the yard.</li>
+            <li><strong>Need phone help?</strong> Call the toll-free Kisan Call Centre at <a href="tel:18001801551">1800-180-1551</a> or submit a callback request below.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Support / Grievance Request Form -->
+      <section class="panel panel-3d" id="support-panel" aria-labelledby="support-heading">
+        <h2 id="support-heading">Procurement Help &amp; Callback Request</h2>
+        <p class="muted">Facing an issue with a slot, weighment slip, or yard timing? Send an encrypted note or email <a href="mailto:help@krishisaathi.org">help@krishisaathi.org</a>.</p>
+
+        <form id="support-form" class="stacked-form" action="/api/support" method="POST" aria-labelledby="support-heading" novalidate>
+          <div class="form-row-three">
+            <div class="form-field">
+              <label for="sup-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="sup-name" name="name" required minlength="2" maxlength="80" autocomplete="name" data-error="sup-name-error">
+              <p id="sup-name-error" class="field-error" hidden>Please enter your name.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="sup-mobile">10-digit mobile number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="sup-mobile" name="mobile" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" autocomplete="tel-national" data-error="sup-mobile-error">
+              <p id="sup-mobile-error" class="field-error" hidden>Enter a valid 10-digit mobile number starting with 6–9.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="sup-email">Email address (optional)</label>
+              <input type="email" id="sup-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="sup-email-error">
+              <p id="sup-email-error" class="field-error" hidden>Enter a valid email address (such as name@example.com) or leave blank.</p>
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="sup-topic">Topic</label>
+              <span id="sup-topic-hint" class="field-hint">Choose the closest category</span>
+              <select id="sup-topic" name="topic" aria-describedby="sup-topic-hint">
+                <option value="Slot booking assistance">Slot booking assistance</option>
+                <option value="Quality &amp; moisture query">Quality &amp; moisture query</option>
+                <option value="Weighment or receipt issue">Weighment or receipt issue</option>
+                <option value="Payment status enquiry">Payment status enquiry</option>
+                <option value="General feedback">General feedback</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="sup-token">Booking token (optional)</label>
+              <span id="sup-token-hint" class="field-hint">Example: KS-A1234</span>
+              <input type="text" id="sup-token" name="tokenRef" maxlength="30" autocorrect="off" autocapitalize="characters" aria-describedby="sup-token-hint">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="sup-message">How can we help? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="sup-message" name="message" rows="3" required minlength="10" maxlength="600" data-error="sup-message-error"></textarea>
+            <p id="sup-message-error" class="field-error" hidden>Please enter at least 10 characters describing your question or issue.</p>
+          </div>
+
+          <div id="support-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+          <button type="submit" class="btn btn-primary">Submit Encrypted Request</button>
+        </form>
+      </section>
+    </section>
+
+    <!-- ==================== MANDI RATES 3D VIEW ==================== -->
+    <section id="view-markets" class="app-view container" aria-labelledby="markets-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">3D Market Intelligence</p>
+          <h1 id="markets-heading" data-i18n="marketsHeading">Regulated Mandi Reference Prices</h1>
+          <p class="muted">Compare crop benchmarks across West Bengal e-NAM and Krishak Bazar market yards.</p>
+        </div>
+      </div>
+
+      <section class="panel panel-3d" aria-label="Market filter controls">
+        <div class="filter-bar">
+          <div class="form-field">
+            <label for="market-crop-select">Select crop</label>
+            <select id="market-crop-select" name="crop"></select>
+          </div>
+          <div class="form-field">
+            <label for="market-district-select">Sort near district</label>
+            <select id="market-district-select" name="district"></select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-secondary" id="market-gps-btn">Use My GPS Location</button>
+          </div>
+        </div>
+        <p class="muted small-text" id="market-location-note">Sorted near Nadia, West Bengal.</p>
+      </section>
+
+      <section class="panel panel-3d" aria-labelledby="market-comparison-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="market-comparison-heading">Nearby Regulated Yards</h2>
+            <p class="muted" id="market-msp-summary">Notified MSP: ₹2,369 / quintal</p>
+          </div>
+          <span class="status-pill">INR / Quintal</span>
+        </div>
+
+        <div id="market-bars" class="bar-list" aria-label="Price comparison chart"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Market Yard</th>
+                <th scope="col">District</th>
+                <th scope="col">Distance</th>
+                <th scope="col">Reference Price (₹/qtl)</th>
+              </tr>
+            </thead>
+            <tbody id="market-table-body"></tbody>
+          </table>
+        </div>
+
+        <p class="notice-inline" id="market-source-note"></p>
+      </section>
+    </section>
+
+    <!-- ==================== WEATHER 3D VIEW ==================== -->
+    <section id="view-weather" class="app-view container" aria-labelledby="weather-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">3D Field Meteorology</p>
+          <h1 id="weather-heading" data-i18n="weatherHeading">Farm Weather &amp; Spraying Advisory</h1>
+          <p class="muted">Plan irrigation, fertiliser application, and harvest drying around local temperature, wind, and rain probability.</p>
+        </div>
+      </div>
+
+      <section class="panel panel-3d" aria-label="Weather location controls">
+        <div class="filter-bar">
+          <div class="form-field">
+            <label for="weather-district-select">Farm district</label>
+            <select id="weather-district-select" name="district"></select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-secondary" id="weather-gps-btn">Use My GPS</button>
+            <button type="button" class="btn btn-ghost" id="weather-refresh-btn">Refresh Forecast</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col-grid">
+        <section class="panel panel-3d weather-current-panel" aria-labelledby="weather-current-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="weather-current-heading">Current Conditions</h2>
+              <p class="muted" id="weather-place-label">Nadia, West Bengal</p>
+            </div>
+            <span class="status-pill" id="weather-source-badge">Forecast</span>
+          </div>
+
+          <div class="weather-now-row">
+            <p class="weather-big-temp" id="weather-temp-now">--°C</p>
+            <div class="weather-now-meta">
+              <p id="weather-cond-now">Loading conditions…</p>
+              <p class="muted" id="weather-feels-now">Feels like --°C</p>
+            </div>
+          </div>
+
+          <dl class="weather-metrics-grid">
+            <div class="metric-box metric-3d">
+              <dt>Humidity</dt>
+              <dd id="weather-humidity">--%</dd>
+            </div>
+            <div class="metric-box metric-3d">
+              <dt>Wind Speed</dt>
+              <dd id="weather-wind">-- km/h</dd>
+            </div>
+            <div class="metric-box metric-3d">
+              <dt>Today’s Rain Chance</dt>
+              <dd id="weather-rain-today">--%</dd>
+            </div>
+          </dl>
+          <p class="muted small-text" id="weather-updated-note"></p>
+        </section>
+
+        <section class="panel panel-3d advisory-panel" id="weather-advisory-panel" aria-labelledby="weather-advice-heading">
+          <h2 id="weather-advice-heading">Field Work Guidance</h2>
+          <p class="advisory-headline" id="weather-advice-headline">Checking local conditions…</p>
+          <ul class="check-guide-list" id="weather-advice-list"></ul>
+        </section>
+      </div>
+
+      <section class="panel panel-3d" aria-labelledby="forecast-5day-heading">
+        <h2 id="forecast-5day-heading">5-Day Outlook</h2>
+        <div id="weather-forecast-grid" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== CROP CARE & LEAF CHECK 3D VIEW ==================== -->
+    <section id="view-crop-care" class="app-view container" aria-labelledby="care-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">3D Agronomy Companion</p>
+          <h1 id="care-heading" data-i18n="careHeading">Crop Care Checklist &amp; Leaf Symptom Check</h1>
+          <p class="muted">Stage-wise field care and practical preliminary symptom guidance.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Crop Checklist -->
+        <section class="panel panel-3d" aria-labelledby="checklist-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="checklist-heading">Field Care Checklist</h2>
+              <p class="muted" id="checklist-stage-label">Paddy (Rice)</p>
+            </div>
+            <span class="status-pill" id="checklist-progress-pill">0 / 5 completed</span>
+          </div>
+
+          <div class="form-field">
+            <label for="care-crop-select">Checklist crop</label>
+            <select id="care-crop-select" name="crop"></select>
+          </div>
+
+          <progress id="checklist-progress-bar" class="ks-progress" max="100" value="0" aria-label="Completed field care tasks"></progress>
+
+          <ul id="checklist-items" class="task-list"></ul>
+        </section>
+
+        <!-- Leaf Symptom Check -->
+        <section class="panel panel-3d" aria-labelledby="leaf-check-heading">
+          <h2 id="leaf-check-heading">Leaf &amp; Plant Symptom Check</h2>
+          <p class="muted">Match visible plant symptoms and optionally attach a clear daylight leaf photo for preliminary field DOs and DON’Ts.</p>
+
+          <img
+            class="guide-illustration"
+            src="/images/leaf-check-guide.svg"
+            width="360"
+            height="180"
+            loading="lazy"
+            decoding="async"
+            alt="Framing guide showing a single affected leaf photographed clearly in daylight"
+          >
+
+          <form id="crop-check-form" class="stacked-form" action="/api/crop-check" method="POST" aria-labelledby="leaf-check-heading" novalidate>
+            <div class="form-field">
+              <label for="check-crop">Affected crop <span class="req" aria-hidden="true">*</span></label>
+              <select id="check-crop" name="crop" required data-error="check-crop-error"></select>
+              <p id="check-crop-error" class="field-error" hidden>Please choose the affected crop.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="check-symptom">Main symptom visible on the plant <span class="req" aria-hidden="true">*</span></label>
+              <select id="check-symptom" name="symptom" required data-error="check-symptom-error">
+                <option value="">— Select visible symptom —</option>
+              </select>
+              <p id="check-symptom-error" class="field-error" hidden>Please select the closest visible symptom.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="check-photo">Leaf or plant photo (optional, JPG/PNG/WebP up to 8 MB)</label>
+              <span id="check-photo-hint" class="field-hint">Photos are compressed on your device so they load fast on rural mobile data.</span>
+              <input
+                type="file"
+                id="check-photo"
+                name="photo"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="check-photo-hint"
+                data-error="check-photo-error"
+              >
+              <p id="check-photo-error" class="field-error" hidden>Please choose a valid JPG, PNG, or WebP image under 8 MB.</p>
+            </div>
+
+            <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+              <img id="photo-preview-img" src="/images/leaf-check-guide.svg" width="320" height="200" alt="Selected crop leaf preview">
+              <button type="button" class="btn btn-ghost btn-sm" id="remove-photo-btn">Remove Photo</button>
+            </div>
+
+            <div class="form-field">
+              <label for="check-notes">Field notes (optional)</label>
+              <input type="text" id="check-notes" name="notes" maxlength="300" placeholder="For example: lower leaves spotted after 2 days of rain">
+            </div>
+
+            <div id="crop-check-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary">Get Field Guidance</button>
+          </form>
+
+          <div id="crop-check-result" class="diagnosis-card" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== FARM HISAB 3D VIEW ==================== -->
+    <section id="view-hisab" class="app-view container" aria-labelledby="hisab-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">Encrypted Farm Ledger</p>
+          <h1 id="hisab-heading" data-i18n="hisabHeading">Farm Hisab — Income &amp; Expense Ledger</h1>
+          <p class="muted">Keep an encrypted seasonal record of seed, fertiliser, irrigation, labour costs, and harvest sales.</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Farm financial summary">
+        <div class="kpi-box card-3d">
+          <span class="kpi-label">Total Expenses</span>
+          <strong class="kpi-value expense-text" id="hisab-total-expense">₹0</strong>
+        </div>
+        <div class="kpi-box card-3d">
+          <span class="kpi-label">Total Crop Sales</span>
+          <strong class="kpi-value sale-text" id="hisab-total-sale">₹0</strong>
+        </div>
+        <div class="kpi-box card-3d">
+          <span class="kpi-label">Net Farm Balance</span>
+          <strong class="kpi-value" id="hisab-net-balance">₹0</strong>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="panel panel-3d" aria-labelledby="hisab-form-heading">
+          <h2 id="hisab-form-heading">Add Ledger Entry</h2>
+
+          <form id="hisab-form" class="stacked-form" action="/api/hisab" method="POST" aria-labelledby="hisab-form-heading" novalidate>
+            <fieldset class="radio-fieldset">
+              <legend>Entry type <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-row">
+                <div class="radio-option">
+                  <input type="radio" id="hisab-type-expense" name="entryType" value="expense" checked>
+                  <label for="hisab-type-expense">Farm Expense (Cost)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="hisab-type-sale" name="entryType" value="sale">
+                  <label for="hisab-type-sale">Crop Sale (Income)</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="hisab-category">Category</label>
+                <select id="hisab-category" name="category">
+                  <option value="Seeds &amp; Nursery">Seeds &amp; Nursery</option>
+                  <option value="Fertiliser &amp; Manure">Fertiliser &amp; Manure</option>
+                  <option value="Irrigation &amp; Diesel">Irrigation &amp; Diesel</option>
+                  <option value="Labour &amp; Machinery">Labour &amp; Machinery</option>
+                  <option value="Crop Protection">Crop Protection</option>
+                  <option value="Transport &amp; Bags">Transport &amp; Bags</option>
+                  <option value="Mandi / CPC Sale">Mandi / CPC Sale</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="hisab-date">Date <span class="req" aria-hidden="true">*</span></label>
+                <input type="date" id="hisab-date" name="entryDate" required data-error="hisab-date-error">
+                <p id="hisab-date-error" class="field-error" hidden>Please select a valid date.</p>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="hisab-item">Description <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="hisab-item"
+                  name="item"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  placeholder="e.g. DAP 1 bag or Paddy sale 12 qtl"
+                  data-error="hisab-item-error"
+                >
+                <p id="hisab-item-error" class="field-error" hidden>Please enter an item description (at least 2 characters).</p>
+              </div>
+
+              <div class="form-field">
+                <label for="hisab-amount">Amount (₹) <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="hisab-amount"
+                  name="amount"
+                  required
+                  min="1"
+                  max="10000000"
+                  step="1"
+                  inputmode="decimal"
+                  data-error="hisab-amount-error"
+                >
+                <p id="hisab-amount-error" class="field-error" hidden>Please enter an amount of ₹1 or more.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="hisab-notes">Notes (optional)</label>
+              <input type="text" id="hisab-notes" name="notes" maxlength="200">
+            </div>
+
+            <div id="hisab-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary">Save Encrypted Entry</button>
+          </form>
+        </section>
+
+        <section class="panel panel-3d" aria-labelledby="hisab-entries-heading">
+          <h2 id="hisab-entries-heading">Recorded Entries</h2>
+          <div id="hisab-entries-list" class="records-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== ASK SAATHI 3D VOICE AI VIEW ==================== -->
+    <section id="view-saathi" class="app-view container" aria-labelledby="saathi-heading" hidden>
+      <div class="saathi-hero-3d">
+        <div class="saathi-hero-copy">
+          <p class="eyebrow">Multilingual Voice &amp; Agronomy Assistant</p>
+          <h1 id="saathi-heading" data-i18n="saathiHeading">Ask Saathi — Voice &amp; Text Farming Assistant</h1>
+          <p class="muted">
+            Speak or type in English, हिंदी, বাংলা, मराठी, অসমীয়া, or ଓଡ଼ିଆ. Saathi knows your crop, MSP &amp; mandi rates, seed &amp; NPK schedules, live weather, and your bookings—and speaks back in a warm, natural voice.
+          </p>
+        </div>
+
+        <div class="saathi-orb-box">
+          <canvas
+            id="saathi-3d-canvas"
+            class="saathi-3d-canvas"
+            width="280"
+            height="160"
+            role="img"
+            aria-label="3D interactive voice resonance visualizer for Saathi"
+          ></canvas>
+          <p class="orb-state-label" id="saathi-state-label">Ready to listen &amp; speak</p>
+        </div>
+      </div>
+
+      <section class="panel panel-3d chat-panel" aria-label="Saathi assistant controls and conversation">
+        <!-- Multilingual & Sweet Voice Settings Bar -->
+        <div class="voice-controls-bar">
+          <div class="form-field">
+            <label for="saathi-lang-select">Assistant &amp; Voice Language</label>
+            <select id="saathi-lang-select" name="saathiLanguage">
+              <option value="en">English (India)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="as">অসমীয়া (Assamese)</option>
+              <option value="od">ଓଡ଼ିଆ (Odia)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="saathi-voice-select">Voice Output Tone</label>
+            <select id="saathi-voice-select" name="voiceName">
+              <option value="auto">Warm Natural Female Voice (Auto)</option>
+            </select>
+          </div>
+
+          <div class="voice-toggle-group">
+            <div class="checkbox-inline">
+              <input type="checkbox" id="saathi-autospeak" checked>
+              <label for="saathi-autospeak">Speak replies aloud</label>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="saathi-test-voice-btn">Preview Voice</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="saathi-stop-voice-btn" hidden>Stop Speaking</button>
+          </div>
+        </div>
+
+        <div class="prompt-chips" role="group" aria-label="Common farming questions">
+          <button type="button" class="chip-btn" data-prompt="What is the MSP and value for 15 quintals of my crop?">MSP for 15 quintals</button>
+          <button type="button" class="chip-btn" data-prompt="What is the seed rate and NPK fertiliser dose per acre?">Seed rate &amp; NPK dose</button>
+          <button type="button" class="chip-btn" data-prompt="Should I irrigate or spray today based on weather?">Irrigation &amp; weather check</button>
+          <button type="button" class="chip-btn" data-prompt="Leaves have brown spots or yellowing — what should I check?">Pest &amp; leaf spot guide</button>
+          <button type="button" class="chip-btn" data-prompt="What is my procurement slot token and required documents?">Slot token &amp; documents</button>
+          <button type="button" class="chip-btn" data-prompt="Tell me about PM-KISAN, KCC, and PMFBY crop insurance.">PM-KISAN &amp; Crop Insurance</button>
+        </div>
+
+        <div id="saathi-log" class="chat-log" aria-live="polite"></div>
+
+        <form id="saathi-form" class="chat-form" action="/api/saathi" method="POST" novalidate>
+          <div class="chat-input-wrap">
+            <label for="saathi-input" class="visually-hidden">Type or speak your farming question</label>
+            <input
+              type="text"
+              id="saathi-input"
+              name="message"
+              required
+              maxlength="500"
+              placeholder="Ask about MSP, seed rate, NPK fertiliser, pests, weather, or speak using Mic…"
+              enterkeyhint="send"
+              data-error="saathi-input-error"
+            >
+            <button type="button" class="btn btn-accent" id="saathi-voice-btn" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+              <span id="saathi-mic-label">Voice Input</span>
+            </button>
+            <button type="submit" class="btn btn-primary" id="saathi-send-btn">Ask Saathi</button>
+          </div>
+          <p id="saathi-voice-feedback" class="field-hint" hidden></p>
+          <p id="saathi-input-error" class="field-error" hidden>Please enter or speak a question before sending.</p>
+        </form>
+      </section>
+    </section>
+
+    <!-- ==================== MY FARM PROFILE & SECURITY 3D VIEW ==================== -->
+    <section id="view-profile" class="app-view container" aria-labelledby="profile-heading" hidden>
+      <div class="page-banner-3d">
+        <div>
+          <p class="eyebrow">Encrypted Farmer Vault</p>
+          <h1 id="profile-heading" data-i18n="profileHeading">My Farm Profile &amp; Data Security</h1>
+          <p class="muted">Save your farm details once to personalise Saathi AI, procurement bookings, and crop checklists.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="panel panel-3d" aria-labelledby="profile-form-heading">
+          <h2 id="profile-form-heading">Farm Details</h2>
+
+          <form id="profile-form" class="stacked-form" action="/api/profile" method="POST" aria-labelledby="profile-form-heading" novalidate>
+            <div class="form-field">
+              <label for="prof-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="prof-name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                enterkeyhint="next"
+                data-error="prof-name-error"
+              >
+              <p id="prof-name-error" class="field-error" hidden>Please enter your full name (at least 2 characters).</p>
+            </div>
+
+            <div class="form-field">
+              <label for="prof-mobile">10-digit mobile number <span class="req" aria-hidden="true">*</span></label>
+              <span id="prof-mobile-hint" class="field-hint">10-digit Indian mobile number starting with 6, 7, 8, or 9</span>
+              <input
+                type="tel"
+                id="prof-mobile"
+                name="mobile"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                enterkeyhint="next"
+                aria-describedby="prof-mobile-hint"
+                data-error="prof-mobile-error"
+              >
+              <p id="prof-mobile-error" class="field-error" hidden>Enter a valid 10-digit Indian mobile number starting with 6–9.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="prof-village">Village &amp; District <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="prof-village"
+                name="village"
+                required
+                minlength="2"
+                maxlength="120"
+                autocomplete="address-level2"
+                placeholder="e.g. Chakdaha, Nadia, West Bengal"
+                enterkeyhint="next"
+                data-error="prof-village-error"
+              >
+              <p id="prof-village-error" class="field-error" hidden>Please enter your village and district.</p>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="prof-land">Cultivated land (in acres) <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="prof-land"
+                  name="landAcres"
+                  required
+                  min="0.1"
+                  max="1000"
+                  step="0.1"
+                  inputmode="decimal"
+                  data-error="prof-land-error"
+                >
+                <p id="prof-land-error" class="field-error" hidden>Enter your land size between 0.1 and 1,000 acres.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="prof-crop">Primary crop <span class="req" aria-hidden="true">*</span></label>
+                <select id="prof-crop" name="crop" required data-error="prof-crop-error"></select>
+                <p id="prof-crop-error" class="field-error" hidden>Please select your primary crop.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="prof-lang">Preferred language</label>
+              <select id="prof-lang" name="language">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="as">অসমীয়া (Assamese)</option>
+                <option value="od">ଓଡ଼ିଆ (Odia)</option>
+              </select>
+            </div>
+
+            <div id="profile-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary">Encrypt &amp; Save Profile</button>
+          </form>
+        </section>
+
+        <div class="stacked-panels">
+          <section class="panel panel-3d" aria-labelledby="profile-card-heading">
+            <div class="section-header">
+              <h2 id="profile-card-heading">Saved Farmer Summary</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="profile-logout-btn" data-i18n="logoutBtn">Log out</button>
+            </div>
+            <div id="profile-summary-box" class="summary-box"></div>
+          </section>
+
+          <section class="panel panel-3d" aria-labelledby="security-audit-heading">
+            <h2 id="security-audit-heading">Active Security &amp; Encryption</h2>
+            <ul class="check-guide-list">
+              <li><strong>At-Rest Database Encryption:</strong> Sensitive farmer records (name, phone, village, ledger items, and support notes) are encrypted on disk using authenticated <code>AES-256-GCM</code>.</li>
+              <li><strong>End-to-End Payload Encryption:</strong> Browser-to-server sensitive mutations use ephemeral <code>ECDH P-256</code> key exchange + <code>AES-256-GCM</code> envelope encryption alongside TLS/HTTPS support.</li>
+              <li><strong>Session &amp; Request Integrity:</strong> <code>HMAC-SHA256</code> signed <code>HttpOnly</code> cookies, timing-safe <code>CSRF</code> verification, per-IP rate limiting, and strict Content-Security-Policy.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" data-nav="home">Krishi Saathi</a>
+        <p class="muted">
+          Practical, encrypted digital tools for crop procurement planning, regulated mandi price checks, farm weather advisories, crop care, voice AI assistance, and seasonal farm accounting.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/procurement" data-nav="procurement">Procurement &amp; Slot Booking</a></li>
+          <li><a href="/markets" data-nav="markets">Mandi Reference Rates</a></li>
+          <li><a href="/weather" data-nav="weather">Farm Weather Advisory</a></li>
+          <li><a href="/crop-care" data-nav="crop-care">Crop Care &amp; Leaf Check</a></li>
+          <li><a href="/hisab" data-nav="hisab">Farm Hisab Ledger</a></li>
+          <li><a href="/saathi" data-nav="saathi">Ask Saathi Voice AI</a></li>
+          <li><a href="/profile" data-nav="profile">My Farm Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <h3>Farmer Support</h3>
+        <ul>
+          <li>
+            <strong>Kisan Call Centre (Govt. of India):</strong><br>
+            <a href="tel:18001801551">1800-180-1551</a> (Toll-Free, 6:00 AM – 10:00 PM)
+          </li>
+          <li>
+            <strong>Krishi Saathi Helpdesk Email:</strong><br>
+            <a href="mailto:help@krishisaathi.org">help@krishisaathi.org</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Krishi Saathi. All rights reserved.</p>
+      <p class="small-text muted">Protected with AES-256-GCM encryption. Confirm pesticide doses with a local KVK officer and daily auction rates at your mandi yard.</p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader polite validation live announcer -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script src="/js/ks-core.js?v=3.0" defer></script>
+  <script src="/js/app.js?v=3.0" defer></script>
+</body>
+</html>

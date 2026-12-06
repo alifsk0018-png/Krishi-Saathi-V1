@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" width="360" height="180" role="img" aria-labelledby="leafGuideTitle">
+  <title id="leafGuideTitle">Guide showing a clear close-up leaf photo in daylight</title>
+  <rect width="360" height="180" rx="8" fill="#F4F7F2" stroke="#CBD8C8" stroke-width="2"/>
+  <!-- Framing corners -->
+  <path d="M36 44 V26 H54 M306 26 H324 V44 M36 136 V154 H54 M306 154 H324 V136" fill="none" stroke="#1F4D3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Leaf -->
+  <path d="M112 132 C118 68 176 42 248 48 C240 112 188 140 112 132 Z" fill="#7FB069" stroke="#1F4D3A" stroke-width="2.5"/>
+  <path d="M104 138 L232 58" stroke="#1F4D3A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Spots on leaf -->
+  <circle cx="176" cy="84" r="6" fill="#8C4A27"/>
+  <circle cx="198" cy="96" r="4.5" fill="#8C4A27"/>
+  <circle cx="158" cy="106" r="5" fill="#D9A441"/>
+</svg>
